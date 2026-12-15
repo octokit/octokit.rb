@@ -34,7 +34,7 @@ module Octokit
       def contents(repo, options = {})
         options = options.dup
         repo_path = options.delete :path
-        url = "#{Repository.path repo}/contents/#{repo_path}"
+        url = "#{Repository.path repo}/contents/#{encode_contents_path(repo_path)}"
         get url, options
       end
       alias content contents
@@ -80,7 +80,7 @@ module Octokit
 
         options[:content] = [content].pack('m0') # Base64.strict_encode64
         options[:message] = message
-        url = "#{Repository.path repo}/contents/#{path}"
+        url = "#{Repository.path repo}/contents/#{encode_contents_path(path)}"
         put url, options
       end
       alias create_content create_contents
@@ -136,7 +136,7 @@ module Octokit
       def delete_contents(repo, path, message, sha, options = {})
         options[:message] = message
         options[:sha] = sha
-        url = "#{Repository.path repo}/contents/#{path}"
+        url = "#{Repository.path repo}/contents/#{encode_contents_path(path)}"
         delete url, options
       end
       alias delete_content delete_contents
@@ -159,6 +159,21 @@ module Octokit
 
         response = client_without_redirects.head(url, options)
         response.headers['Location']
+      end
+
+      private
+
+      # Percent-encode the URI delimiters that are legal in Git paths.
+      #
+      # Without this, everything from a `#` onwards is parsed as the URI
+      # fragment and everything from a `?` onwards as the query string, so
+      # the rest of the path never reaches the server. The path is otherwise
+      # left untouched, so already encoded paths are not encoded twice.
+      #
+      # @param path [String] A folder or file path
+      # @return [String] The path, safe to interpolate into a relative URL
+      def encode_contents_path(path)
+        path.to_s.gsub(/[#?]/) { |char| char == '#' ? '%23' : '%3F' }
       end
     end
   end

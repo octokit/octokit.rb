@@ -152,4 +152,64 @@ describe Octokit::Client::Contents do
                        github_url("/repos/#{@test_repo}/contents/test_delete.txt")
     end
   end # .delete_contents
+
+  describe 'paths containing URI delimiters' do
+    it 'gets the contents of a path containing #' do
+      request = stub_get('repos/octokit/octokit.rb/contents/AAA/%23aaa1')
+      @client.contents('octokit/octokit.rb', path: 'AAA/#aaa1')
+      assert_requested request
+    end
+
+    it 'gets the contents of a path with a segment starting with #' do
+      request = stub_get('repos/octokit/octokit.rb/contents/C%23/Program.cs')
+      @client.contents('octokit/octokit.rb', path: 'C#/Program.cs')
+      assert_requested request
+    end
+
+    it 'gets the contents of a path containing ?' do
+      request = stub_get('repos/octokit/octokit.rb/contents/a%3Fb.txt')
+      @client.contents('octokit/octokit.rb', path: 'a?b.txt')
+      assert_requested request
+    end
+
+    it 'gets the contents of a path containing # on a given ref' do
+      request = stub_get('repos/octokit/octokit.rb/contents/AAA/%23aaa1?ref=main')
+      @client.contents('octokit/octokit.rb', path: 'AAA/#aaa1', ref: 'main')
+      assert_requested request
+    end
+
+    it 'does not encode an already encoded path twice' do
+      request = stub_get('repos/octokit/octokit.rb/contents/AAA/%23aaa1')
+      @client.contents('octokit/octokit.rb', path: 'AAA/%23aaa1')
+      assert_requested request
+    end
+
+    it 'creates contents at a path containing #' do
+      request = stub_put('repos/octokit/octokit.rb/contents/AAA/%23aaa1')
+      @client.create_contents('octokit/octokit.rb',
+                              'AAA/#aaa1',
+                              'I am commit-ing',
+                              "Here be the content\n")
+      assert_requested request
+    end
+
+    it 'updates contents at a path containing #' do
+      request = stub_put('repos/octokit/octokit.rb/contents/AAA/%23aaa1')
+      @client.update_contents('octokit/octokit.rb',
+                              'AAA/#aaa1',
+                              'I am commit-ing',
+                              '7eb95f97e1a0636015df3837478d3f15184a5f49',
+                              'Here be moar content')
+      assert_requested request
+    end
+
+    it 'deletes contents at a path containing #' do
+      request = stub_delete('repos/octokit/octokit.rb/contents/AAA/%23aaa1')
+      @client.delete_contents('octokit/octokit.rb',
+                              'AAA/#aaa1',
+                              'I am rm-ing',
+                              '7eb95f97e1a0636015df3837478d3f15184a5f49')
+      assert_requested request
+    end
+  end # paths containing URI delimiters
 end
