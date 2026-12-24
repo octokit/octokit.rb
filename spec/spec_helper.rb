@@ -289,7 +289,7 @@ def json_response(file)
 end
 
 def github_url(url)
-  return url if url =~ /^http/
+  return url if /^http/.match?(url)
 
   url = File.join(Octokit.api_endpoint, url)
   uri = Addressable::URI.parse(url)

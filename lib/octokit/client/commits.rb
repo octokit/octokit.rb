@@ -48,7 +48,7 @@ module Octokit
         arguments = Octokit::RepoArguments.new(args)
         date = parse_date(arguments.shift)
         params = arguments.options
-        params.merge!(since: iso8601(date))
+        params[:since] = iso8601(date)
         sha_or_branch = arguments.pop
         params[:sha] = sha_or_branch if sha_or_branch
         commits(arguments.repo, params)
@@ -72,7 +72,7 @@ module Octokit
         arguments = Octokit::RepoArguments.new(args)
         date = parse_date(arguments.shift)
         params = arguments.options
-        params.merge!(until: iso8601(date))
+        params[:until] = iso8601(date)
         sha_or_branch = arguments.pop
         params[:sha] = sha_or_branch if sha_or_branch
         commits(arguments.repo, params)
@@ -97,7 +97,8 @@ module Octokit
         date = parse_date(arguments.shift)
         params = arguments.options
         end_date = date + 1
-        params.merge!(since: iso8601(date), until: iso8601(end_date))
+        params[:since] = iso8601(date)
+        params[:until] = iso8601(end_date)
         sha_or_branch = arguments.pop
         params[:sha] = sha_or_branch if sha_or_branch
         commits(arguments.repo, params)
@@ -128,7 +129,8 @@ module Octokit
         end
 
         params = arguments.options
-        params.merge!(since: iso8601(date), until: iso8601(end_date))
+        params[:since] = iso8601(date)
+        params[:until] = iso8601(end_date)
         sha_or_branch = arguments.pop
         params[:sha] = sha_or_branch if sha_or_branch
         commits(arguments.repo, params)

@@ -40,7 +40,7 @@ module Octokit
         vcs = arguments.pop
         if vcs
           octokit_warn 'Octokit#start_source_import vcs parameter is now an option, please update your call before the next major Octokit version update.'
-          arguments.options.merge!(vcs: vcs)
+          arguments.options[:vcs] = vcs
         end
         options = arguments.options.merge(vcs_url: vcs_url)
         put "#{Repository.path arguments.repo}/import", options

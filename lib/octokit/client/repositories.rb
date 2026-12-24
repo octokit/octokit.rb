@@ -154,7 +154,7 @@ module Octokit
       def create_repository(name, options = {})
         opts = options.dup
         organization = opts.delete :organization
-        opts.merge! name: name
+        opts[:name] = name
 
         if organization.nil?
           post 'user/repos', opts
@@ -201,7 +201,7 @@ module Octokit
       # @option options [Boolean] :include_all_branches `true` copies all branches from the template repository, `false` (default) makes it only copy the master branch.
       # @return [Sawyer::Resource] Repository info for the new repository
       def create_repository_from_template(repo, name, options = {})
-        options.merge! name: name
+        options[:name] = name
         post "#{Repository.path repo}/generate", options
       end
       alias create_repo_from_template create_repository_from_template
