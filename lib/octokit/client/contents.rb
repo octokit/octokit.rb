@@ -113,7 +113,7 @@ module Octokit
         message = args.shift
         sha     = args.shift
         content = args.shift
-        options.merge!(sha: sha)
+        options[:sha] = sha
         create_contents(repo, path, message, content, options)
       end
       alias update_content update_contents

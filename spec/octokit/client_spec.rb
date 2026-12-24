@@ -22,7 +22,7 @@ describe Octokit::Client do
         # The class doesn't fulfill the whole `Enumerable` contract.
         Octokit::Configurable.keys.each do |key|
           # rubocop:enable Style/HashEachMethods
-          config.send("#{key}=", "Some #{key}")
+          config.send(:"#{key}=", "Some #{key}")
         end
       end
     end
@@ -73,7 +73,7 @@ describe Octokit::Client do
         client = Octokit::Client.new
         client.configure do |config|
           @opts.each do |key, value|
-            config.send("#{key}=", value)
+            config.send(:"#{key}=", value)
           end
         end
         expect(client.per_page).to eq(40)

@@ -106,7 +106,7 @@ module Octokit
     # rubocop:disable Naming/VariableNumber
     def self.error_for_404(body)
       # rubocop:enable Naming/VariableNumber
-      if body =~ /Branch not protected/i
+      if /Branch not protected/i.match?(body)
         Octokit::BranchNotProtected
       else
         Octokit::NotFound
@@ -120,7 +120,7 @@ module Octokit
       # rubocop:enable Naming/VariableNumber
       if body =~ /PullRequestReviewComment/i && body =~ /(commit_id|end_commit_oid) is not part of the pull request/i
         Octokit::CommitIsNotPartOfPullRequest
-      elsif body =~ /Path diff too large/i
+      elsif /Path diff too large/i.match?(body)
         Octokit::PathDiffTooLarge
       else
         Octokit::UnprocessableEntity
@@ -165,7 +165,7 @@ module Octokit
         if (body = @response[:body]) && !body.empty?
           if body.is_a?(String) &&
              @response[:response_headers] &&
-             @response[:response_headers][:content_type] =~ /json/
+             @response[:response_headers][:content_type]&.include?('json')
 
             Sawyer::Agent.serializer.decode(body)
           else

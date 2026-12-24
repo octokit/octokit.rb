@@ -46,9 +46,9 @@ describe Octokit do
     # The class doesn't fulfill the whole `Enumerable` contract.
     Octokit::Configurable.keys.each do |key|
       # rubocop:enable Style/HashEachMethods
-      it "sets the #{key.to_s.gsub('_', ' ')}" do
+      it "sets the #{key.to_s.tr('_', ' ')}" do
         Octokit.configure do |config|
-          config.send("#{key}=", key)
+          config.send(:"#{key}=", key)
         end
         expect(Octokit.instance_variable_get(:"@#{key}")).to eq(key)
       end

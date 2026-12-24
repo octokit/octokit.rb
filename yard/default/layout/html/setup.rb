@@ -11,7 +11,7 @@ def diskfile
   # GitHub and in the documentation.
   if @file.name == 'README'
     data.scan(/href="\#(.+)"/).each do |bad_link|
-      data.gsub!(bad_link.first, bad_link.first.capitalize.gsub('-', '_'))
+      data.gsub!(bad_link.first, bad_link.first.capitalize.tr('-', '_'))
     end
   end
 

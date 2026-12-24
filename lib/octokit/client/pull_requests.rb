@@ -117,7 +117,7 @@ module Octokit
       # @example
       #   @client.close_pull_request('octokit/octokit.rb', 67)
       def close_pull_request(repo, number, options = {})
-        options.merge! state: 'closed'
+        options[:state] = 'closed'
         update_pull_request(repo, number, options)
       end
 
@@ -237,10 +237,8 @@ module Octokit
       # @example
       #   @client.create_pull_request_comment_reply("octokit/octokit.rb", 163, "done.", 1903950)
       def create_pull_request_comment_reply(repo, pull_id, body, comment_id, options = {})
-        options.merge!({
-                         body: body,
-                         in_reply_to: comment_id
-                       })
+        options[:body] = body
+        options[:in_reply_to] = comment_id
         post "#{Repository.path repo}/pulls/#{pull_id}/comments", options
       end
       alias create_pull_reply   create_pull_request_comment_reply
@@ -256,7 +254,7 @@ module Octokit
       # @example
       #   @client.update_pull_request_comment("octokit/octokit.rb", 1903950, ":shipit:")
       def update_pull_request_comment(repo, comment_id, body, options = {})
-        options.merge! body: body
+        options[:body] = body
         patch("#{Repository.path repo}/pulls/comments/#{comment_id}", options)
       end
       alias update_pull_comment   update_pull_request_comment
