@@ -50,6 +50,7 @@ group :test, :development do
   gem 'pry-byebug'
   gem 'redcarpet'
   gem 'rubocop', '1.69.2'
+  gem 'rubocop-performance', '1.23.1'
 end
 
 gemspec
